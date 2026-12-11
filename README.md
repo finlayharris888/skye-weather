@@ -11,7 +11,7 @@ A modern, free weather site where the sky behind the forecast matches the weathe
 - ⏱ **Next 24 hours** with a temperature curve, rain chances and sunrise/sunset markers
 - 📅 **10-day forecast** with colour-coded temperature range bars
 - 📊 **Detail tiles:** feels like, wind compass, sun arc, humidity and dew point, UV index, air quality (US AQI), precipitation, visibility, pressure
-- 🔁 °C / °F toggle, recent places, shareable URLs, auto-refresh, `/` to search
+- 🔁 °C by default with a °F toggle, recent places, shareable URLs, auto-refresh, `/` to search
 - ♿ Respects `prefers-reduced-motion`. Keyboard-navigable search
 
 Preview any sky with `?sky=` followed by one of: `clear-day`, `clear-night`, `golden`, `partly-day`, `partly-night`, `cloudy-day`, `cloudy-night`, `fog-day`, `fog-night`, `rain-day`, `rain-night`, `snow-day`, `snow-night`, `storm`.

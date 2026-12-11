@@ -15,9 +15,8 @@ const store = {
 };
 const flag = (cc) => (cc && cc.length === 2 ? String.fromCodePoint(...[...cc.toUpperCase()].map((c) => 127397 + c.charCodeAt(0))) : '📍');
 
-const US_LIKE = /^(en-US|en-LR|my|es-US)/i.test(navigator.language || '');
 const state = {
-  unit: store.get('unit', US_LIKE ? 'f' : 'c'),
+  unit: store.get('unit', 'c'),
   place: null,
   data: null,
   aqi: null,
@@ -191,6 +190,8 @@ function render() {
       el.classList.add('reveal');
       el.style.animationDelay = `${Math.min(i, 14) * 40}ms`;
     });
+    // Safety net: never leave content invisible if animations are paused/throttled
+    setTimeout(() => main.querySelectorAll('.reveal').forEach((el) => el.classList.remove('reveal')), 1600);
   }
 }
 
@@ -344,7 +345,7 @@ const ICONS = {
   air: '<path d="M8 9h.01M12 6h.01M16 9h.01M7 14h.01M12 12h.01M17 14h.01M12 18h.01"/><circle cx="12" cy="12" r="10"/>',
 };
 const tileTitle = (k, label) => `<h3 class="card-title"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>${label}</h3>`;
-const tile = (k, label, body) => `<section class="card tile">${tileTitle(k, label)}${body}</section>`;
+const tile = (k, label, body) => `<section class="card tile tile-${k}">${tileTitle(k, label)}${body}</section>`;
 
 const compassDir = (deg) => ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'][Math.round(deg / 22.5) % 16];
 const uvLevel = (u) => (u < 3 ? 'Low' : u < 6 ? 'Moderate' : u < 8 ? 'High' : u < 11 ? 'Very high' : 'Extreme');

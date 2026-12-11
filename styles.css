@@ -348,6 +348,8 @@ main.is-loading .tiles:empty { min-height: 400px; }
   .card { padding: 16px; }
   .hourly-scroll { margin: 0 -16px; padding: 0 16px 10px; }
   .compass { width: 76px; height: 76px; }
+  .tile-wind { grid-column: span 2; min-height: 0; order: -1; }
+  .wind-wrap { gap: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
